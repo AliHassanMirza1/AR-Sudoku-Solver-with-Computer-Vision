@@ -26,7 +26,15 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}{\textcolor{muted}{--}}
 \setbeamertemplate{frametitle}{\vspace{0.6em}\insertframetitle}
-\setbeamertemplate{footline}{\hfill\textcolor{muted}{\scriptsize\insertframenumber}\hspace{1.2em}\vspace{0.8em}}
+\makeatletter
+\newcommand{\notemargin}{\beamer@leftmargin}
+\makeatother
+% \note{...}: a small line at the bottom left of one slide.
+\newcommand{\slidenote}{}
+\renewcommand{\note}[1]{\gdef\slidenote{#1}}
+\setbeamertemplate{footline}{%
+  \hspace*{\notemargin}{\scriptsize\color{ink}\slidenote}\gdef\slidenote{}%
+  \hfill\textcolor{muted}{\scriptsize\insertframenumber}\hspace{1.2em}\vspace{0.8em}}
 \setlength{\parskip}{0.5em}
 
 % Every slide body: same size, same colour, same starting height.
@@ -94,8 +102,9 @@
   sometimes misreads a handwritten digit.}
 \end{frame}
 
-% 16 (the backup video goes here as a link, in case the live demo breaks)
+% 16 (the link opens the backup video folder on Google Drive)
 \begin{frame}{Demo}
+  \note{\href{https://drive.google.com/drive/folders/1J4vI58uorEwljG0cckBWiqmhID1S_oLU?usp=sharing}{Recorded demo on Google Drive.}}
   \body{Live demo.}
 \end{frame}
 
