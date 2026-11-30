@@ -1,4 +1,5 @@
-% The app (slides 11-12). Presented by Ali. Draft by Leonardo: Ali, change anything.
+% Tracking and the app (slides 11-13). Presented by Ali.
+% Pictures for slide 12: python3 slides/make_ar_figures.py
 
 % 11
 \begin{frame}{Tracking}
@@ -6,11 +7,29 @@
   follow the four corners, and smooth them so the digits do not shake.}
 \end{frame}
 
-% 12 (a phone screenshot would fit here)
+% 12
+% Say: the yellow dots are corners found by the Shi-Tomasi detector, a small variant of the Harris
+% corner detector from class: spots where the picture changes in every direction, like specks in
+% the wood, so they are easy to find again. Optical flow means following each spot from one frame
+% to the next. On the right the phone has moved: the spots moved, and the board moved the same way,
+% so it looks fixed to the table. Some spots move the wrong way, for example ones on a hand; RANSAC
+% tries many small groups of spots, keeps the move most of them agree on, and ignores the rest. If
+% the spots are lost, ORB finds the board again. It works like SIFT, but faster: it gives each
+% corner a short description, and matches them to the corners in the picture taken when the board
+% was placed.
+\begin{frame}{Keeping the board in place}
+  \withpic{\pic[0.38\textheight]{track_before.jpg}\hspace{1em}\pic[0.38\textheight]{track_after.jpg}}%
+  {Shi--Tomasi corners, a variant of Harris corners, are followed by optical flow, and the board
+  moves with them. RANSAC ignores corners that move the wrong way, like ones on a hand. If they are
+  lost, ORB, a cousin of SIFT, finds the board again.}
+\end{frame}
+
+% 13 (a phone screenshot would fit here)
 \begin{frame}{The app}
   \body{%
   \begin{itemize}
-    \item The app is a static web page, and our Python code runs inside it with Pyodide.
+    \item The app is deployed as a static web page, and our Python code runs inside it with Pyodide.
+    \item All the work happens on the phone. There is no server, and the video never leaves the device.
     \item The digits are drawn on a flat square, and the homography bends it onto the paper.
     \item Live shows the whole solution, Step one digit at a time.
     \item Without paper, a virtual board can be placed on a table or a wall.
